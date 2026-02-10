@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training outputs
+outputs/
+checkpoints/
+logs/
+runs/
+*.onnx
+*.pt
+*.pth
+*.bin
+
+# Memory optimization configs (generated)
+mem_opt_*.json
+
+# Activation statistics
+pt_out/
+ort_out/
+activation_summary/

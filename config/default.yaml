@@ -1,0 +1,55 @@
+# ORTModule Training - Default Configuration
+# See README.md for parameter descriptions.
+
+model:
+  name: "simple_transformer"
+  hidden_size: 768
+  num_layers: 6
+  num_heads: 12
+  vocab_size: 30522
+  max_seq_length: 512
+  dropout: 0.1
+
+training:
+  batch_size: 16
+  num_epochs: 3
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_steps: 100
+  max_steps: -1  # -1 means use num_epochs
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  seed: 42
+
+optimizer:
+  name: "fused_adam"  # "fused_adam", "adam", "sgd"
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+
+mixed_precision:
+  enabled: false
+  # When true, wraps the optimizer with FP16_Optimizer for loss scaling
+
+memory_optimization:
+  level: 0  # 0=disabled, 1=transformer layerwise recompute, 2=user-specified
+  config_path: null  # Path to memory optimization config JSON (for level 2)
+
+ortmodule:
+  enabled: true
+  debug:
+    save_onnx: false
+    log_level: "WARNING"  # "VERBOSE", "INFO", "WARNING", "ERROR", "FATAL"
+    onnx_prefix: "ortmodule_debug"
+
+monitoring:
+  enabled: false
+  output_dir: "activation_stats"
+  start_step: 0
+  end_step: -1  # -1 means all steps
+  run_on_cpu: false
+
+output:
+  dir: "outputs"
+  checkpoint_dir: "checkpoints"
+  log_interval: 10
+  save_interval: 500
